@@ -1,0 +1,55 @@
+{
+    "name": "GA_RSI_TREND_REVERSAL",
+    "timeframe": "15m",
+    "side": "long_only",
+    "risk": {
+        "initial_cash": 100000,
+        "position_size_pct": 20,
+        "position_size_mode": "equal_weight",
+        "max_positions": 8,
+        "max_symbol_exposure_pct": 50,
+        "min_trade_cash": 500,
+        "stop_loss_pct": 0.8,
+        "take_profit_pct": 1.8,
+        "fee_bps": 5,
+        "slippage_bps": 2,
+        "eod_close": true,
+        "max_entries_per_day": 4,
+        "cooldown_bars": 0
+    },
+    "indicators": {
+        "fast": {
+            "type": "SMA",
+            "period": 5
+        },
+        "slow": {
+            "type": "SMA",
+            "period": 200
+        },
+        "rsi": {
+            "type": "RSI",
+            "period": 14
+        }
+    },
+    "rules": {
+        "entry": [
+            {
+                "op": "lt",
+                "a": "rsi",
+                "b": 35
+            },
+            {
+                "op": "gt",
+                "a": "fast",
+                "b": "slow"
+            }
+        ],
+        "exit": [
+            {
+                "op": "gt",
+                "a": "rsi",
+                "b": 55
+            }
+        ]
+    }
+}

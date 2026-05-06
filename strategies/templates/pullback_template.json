@@ -1,0 +1,34 @@
+{
+    "name": "GA_TREND_PULLBACK",
+    "timeframe": "15m",
+    "side": "long_only",
+    "risk": {
+        "initial_cash": 100000,
+        "position_size_pct": 25,
+        "position_size_mode": "equal_weight",
+        "max_positions": 4,
+        "max_symbol_exposure_pct": 25,
+        "min_trade_cash": 200,
+        "stop_loss_pct": 1.0,
+        "take_profit_pct": 2.0,
+        "fee_bps": 5,
+        "slippage_bps": 2,
+        "eod_close": true,
+        "max_entries_per_day": 4,
+        "cooldown_bars": 2
+    },
+    "indicators": {
+        "fast": { "type": "SMA", "period": 5 },
+        "slow": { "type": "SMA", "period": 90 },
+        "rsi": { "type": "RSI", "period": 9 }
+    },
+    "rules": {
+        "entry": [
+            { "op": "gt", "a": "fast", "b": "slow" },
+            { "op": "lt", "a": "rsi", "b": 25 }
+        ],
+        "exit": [
+            { "op": "gt", "a": "rsi", "b": 55 }
+        ]
+    }
+}

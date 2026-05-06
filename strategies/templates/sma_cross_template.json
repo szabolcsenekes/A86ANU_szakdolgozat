@@ -1,0 +1,55 @@
+{
+    "name": "GA_SMA_MOMENTUM_CROSS",
+    "timeframe": "15m",
+    "side": "long_only",
+    "risk": {
+        "initial_cash": 100000,
+        "position_size_pct": 20,
+        "position_size_mode": "equal_weight",
+        "max_positions": 5,
+        "max_symbol_exposure_pct": 25,
+        "min_trade_cash": 200,
+        "stop_loss_pct": 0.6,
+        "take_profit_pct": 1.2,
+        "fee_bps": 5,
+        "slippage_bps": 2,
+        "eod_close": true,
+        "max_entries_per_day": 3,
+        "cooldown_bars": 3
+    },
+    "indicators": {
+        "fast": {
+            "type": "SMA",
+            "period": 5
+        },
+        "slow": {
+            "type": "SMA",
+            "period": 15
+        },
+        "rsi": {
+            "type": "RSI",
+            "period": 9
+        }
+    },
+    "rules": {
+        "entry": [
+            {
+                "op": "crosses_above",
+                "a": "fast",
+                "b": "slow"
+            },
+            {
+                "op": "gt",
+                "a": "rsi",
+                "b": 50
+            }
+        ],
+        "exit": [
+            {
+                "op": "crosses_below",
+                "a": "fast",
+                "b": "slow"
+            }
+        ]
+    }
+}

@@ -1,0 +1,81 @@
+{
+    "data": "C:\\Users\\Szabi\\Desktop\\szakdolgozat\\data\\processed\\combined.csv",
+    "out_root": "C:\\Users\\Szabi\\Desktop\\szakdolgozat\\out\\ga_runs",
+    "strategy_template": "C:\\Users\\Szabi\\Desktop\\szakdolgozat\\strategies\\templates\\rsi_reversal_template.json",
+    "population": 80,
+    "generations": 40,
+    "elite_keep": 6,
+    "tournament_k": 4,
+    "mutation_rate": 0.22,
+    "crossover_rate": 0.7,
+    "random_seed": 1337,
+    "constraints": {
+        "timeframe": "15m",
+        "side": "long_only",
+        "max_positions": 10,
+        "position_size_mode": "equal_weight",
+        "max_symbol_exposure_pct": 50.0,
+        "min_trade_cash": 50.0
+    },
+    "search_space": {
+        "indicators.fast.period": {
+            "min": 3,
+            "max": 20
+        },
+        "indicators.slow.period": {
+            "min": 20,
+            "max": 120
+        },
+        "risk.stop_loss_pct": {
+            "min": 0.3,
+            "max": 1.5,
+            "step": 0.1
+        },
+        "risk.take_profit_pct": {
+            "min": 1.0,
+            "max": 4.0,
+            "step": 0.1
+        },
+        "risk.cooldown_bars": {
+            "min": 0,
+            "max": 20
+        },
+        "risk.max_entries_per_day": {
+            "min": 1,
+            "max": 30
+        },
+        "risk.max_positions": {
+            "min": 1,
+            "max": 10
+        },
+        "risk.max_symbol_exposure_pct": {
+            "min": 10,
+            "max": 50.0,
+            "step": 5
+        },
+        "risk.min_trade_cash": {
+            "min": 0,
+            "max": 50.0,
+            "step": 50
+        },
+        "indicators.rsi.period": {
+            "min": 7,
+            "max": 21
+        }
+    },
+    "rules": {
+        "force_fast_lt_slow": true
+    },
+    "fitness": {
+        "weights": {
+            "final_cash": 1.0,
+            "gross_pnl": 0.0,
+            "max_drawdown": -0.7,
+            "trades": -0.02
+        },
+        "penalties": {
+            "min_trades": 30,
+            "min_trades_penalty": 300.0
+        }
+    }
+}

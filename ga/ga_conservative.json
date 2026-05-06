@@ -1,0 +1,87 @@
+{
+  "data": "data/processed/combined.csv",
+  "out_root": "out/ga_conservative",
+  "strategy_template": "strategies/templates/sma_cross_template.json",
+  "population": 40,
+  "generations": 30,
+  "elite_keep": 6,
+  "tournament_k": 5,
+  "mutation_rate": 0.15,
+  "crossover_rate": 0.60,
+  "random_seed": 10,
+  "constraints": {
+    "timeframe": "15m",
+    "side": "long_only",
+    "max_positions": 3,
+    "position_size_mode": "equal_weight",
+    "max_symbol_exposure_pct": 15.0,
+    "min_trade_cash": 250.0
+  },
+  "search_space": {
+    "indicators.fast.period": {
+      "type": "int",
+      "min": 8,
+      "max": 20
+    },
+    "indicators.slow.period": {
+      "type": "int",
+      "min": 30,
+      "max": 100
+    },
+    "risk.stop_loss_pct": {
+      "type": "float",
+      "min": 1.0,
+      "max": 5.0,
+      "step": 0.1
+    },
+    "risk.take_profit_pct": {
+      "type": "float",
+      "min": 1.0,
+      "max": 5.0,
+      "step": 0.1
+    },
+    "risk.cooldown_bars": {
+      "type": "int",
+      "min": 3,
+      "max": 20
+    },
+    "risk.max_entries_per_day": {
+      "type": "int",
+      "min": 1,
+      "max": 100
+    },
+    "risk.max_positions": {
+      "type": "int",
+      "min": 2,
+      "max": 4
+    },
+    "risk.max_symbol_exposure_pct": {
+      "type": "float",
+      "min": 10.0,
+      "max": 20.0,
+      "step": 5.0
+    },
+    "risk.min_trade_cash": {
+      "type": "float",
+      "min": 200.0,
+      "max": 500.0,
+      "step": 50.0
+    }
+  },
+  "rules": {
+    "force_fast_lt_slow": true
+  },
+  "fitness": {
+    "type": "weighted",
+    "weights": {
+      "final_cash": 1.0,
+      "gross_pnl": 0.2,
+      "max_drawdown": -2.5,
+      "trades": -0.03
+    },
+    "penalties": {
+      "min_trades": 20,
+      "min_trades_penalty": 200.0
+    }
+  }
+}

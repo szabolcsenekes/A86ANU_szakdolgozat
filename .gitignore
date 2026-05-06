@@ -1,0 +1,88 @@
+# ---- Build outputs ----
+*.exe
+*.out
+*.app
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.o
+*.obj
+*.pdb
+*.ilk
+*.exp
+
+# ---- Visual Studio / Windows ----
+.vs/
+Debug/
+Release/
+x64/
+x86/
+*.vcxproj.user
+*.suo
+*.user
+*.log
+
+# ---- CMake / Make build folders ----
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+
+# ---- Program generated outputs ----
+out/
+ga_runs/
+results/
+reports/
+
+# Backtest / GA generated files
+trades.csv
+equity.csv
+summary.json
+progress.csv
+best_strategy.json
+
+# ---- Large market data files ----
+datasets/
+*.csv
+
+# Exception: keep small example CSV files
+!data/processed/combined.csv
+
+# ---- Local configs / secrets ----
+.env
+*.local
+config.local.json
+ga_config.local.json
+strategy.local.json
+
+# ---- Editor / OS files ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- Temporary files ----
+*.tmp
+*.bak
+*.swp
+*.swn
+
+# ---- LaTeX files ----
+*.sty
+*.png
+*.tex
+*.aux
+*.gz
+*.toc
+*.ldf
+*.examples
+*.pdf
+*.xml
+*.bib
+*.bbl
+*.blg
+*.dvi
+*.eps
