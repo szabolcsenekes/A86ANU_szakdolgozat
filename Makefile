@@ -1,5 +1,9 @@
 # Simple Makefile for the backtest project (C11)
 
+# First step: make
+# Second step: make ga
+# Third step: run python code
+
 CC ?= gcc
 CFLAGS ?= -O2 -std=c11 -Wall -Wextra -pedantic -Iinclude -DJSMN_PARENT_LINKS
 LDFLAGS ?=
